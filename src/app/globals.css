@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/*
+  Glassbox RAG — design tokens
+  Monochrome "instrument": grayscale surfaces, colour reserved for data.
+  Depth = lightness steps + hairline borders. No gradients, glows or shadows.
+*/
+@theme {
+  /* Surfaces (darkest → lightest) */
+  --color-canvas: #0b0c10;
+  --color-panel: #111318;
+  --color-card: #15161c;
+  --color-card-hover: #191b22;
+  --color-hairline: #26272e;
+
+  /* Ink */
+  --color-fg: #e8e9ed;
+  --color-muted: #8b8fa3;
+
+  /* Stage palette — the ONLY place colour identifies pipeline data */
+  --color-stage-extraction: #888780;
+  --color-stage-chunking: #5dcaa5;
+  --color-stage-embedding: #afa9ec;
+  --color-stage-retrieval: #378add;
+  --color-stage-augmentation: #f0997b;
+  --color-stage-generation: #97c459;
+
+  /* Verdict palette — reserved for groundedness, never reused */
+  --color-verdict-grounded: #59c26d;
+  --color-verdict-weak: #d9a441;
+  --color-verdict-ungrounded: #e05c5c;
+
+  /* Typography — sans for chrome, mono for anything that IS data */
+  --font-sans: var(--font-geist-sans), "Inter", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace,
+    "SFMono-Regular", monospace;
+
+  /* Type scale — deliberate, dense-instrument sizing */
+  --text-2xs: 0.625rem; /* 10px — micro labels, shortcuts */
+  --text-2xs--line-height: 0.875rem;
+  --text-xs: 0.6875rem; /* 11px — metadata, chips, zone labels */
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem; /* 13px — interface default */
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem; /* 14px — chat body */
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1rem; /* 16px — section titles */
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.375rem; /* 22px — metric numerals */
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem; /* 28px — hero numerals */
+  --text-2xl--line-height: 2rem;
+
+  /* Radii — tight, technical */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+::selection {
+  background: rgba(232, 233, 237, 0.16);
+}
+
+/* Quiet, hairline scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-hairline) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-hairline);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Focus — flat ring, no glow */
+:focus-visible {
+  outline: 1px solid rgba(232, 233, 237, 0.35);
+  outline-offset: 1px;
+}

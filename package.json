@@ -1,0 +1,34 @@
+{
+  "name": "glassbox-rag",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/copy-pdf-worker.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/copy-pdf-worker.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
+    "framer-motion": "^12.42.2",
+    "next": "^15.5.20",
+    "pdfjs-dist": "^4.7.76",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "umap-js": "^1.4.0",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.6",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^15.5.20",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
